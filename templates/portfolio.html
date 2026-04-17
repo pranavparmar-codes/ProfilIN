@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ user.name }}'s Portfolio{% endblock %}
+
+{% block content %}
+<div class="portfolio">
+  <section class="profile">
+    {% if user.profile_pic %}
+      <img src="{{ url_for('static', filename='images/' + user.profile_pic) }}" alt="Profile Picture" />
+    {% endif %}
+    <h1>{{ user.name }}</h1>
+    <p>{{ user.bio }}</p>
+  </section>
+
+  <section class="projects-section">
+    <h2>Projects</h2>
+    {% if projects %}
+      {% for project in projects %}
+        <div class="project-card">
+          <h3>{{ project.title }}</h3>
+          <p>{{ project.description }}</p>
+          <p>Tech: {{ project.tech_used }}</p>
+          {% if project.link %}
+            <a href="{{ project.link }}" target="_blank">View Project</a>
+          {% endif %}
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No projects yet.</p>
+    {% endif %}
+  </section>
+
+  <section class="skills-section">
+    <h2>Skills</h2>
+    {% if skills %}
+      {% for skill in skills %}
+        <div class="skill-card">
+          <span>{{ skill.skill_name }}</span>
+          <span>{{ skill.level }}</span>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No skills listed.</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Project{% endblock %}
+
+{% block content %}
+<div class="form-container">
+  <h2>Add New Project</h2>
+  <form method="POST" action="{{ url_for('add_project') }}">
+    <input type="text" name="title" placeholder="Project Title" required />
+    <textarea name="description" placeholder="Project Description"></textarea>
+    <input type="text" name="tech_used" placeholder="Tech Used (e.g. Python, Flask)" />
+    <input type="url" name="link" placeholder="Project Link (GitHub/Live)" />
+    <button type="submit">Add Project</button>
+  </form>
+  <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+</div>
+{% endblock %}

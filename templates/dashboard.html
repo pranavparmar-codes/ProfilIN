@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+  <h2>Welcome, {{ current_user.name }}!</h2>
+  <p>Your portfolio link: <a href="{{ url_for('portfolio', username=current_user.username) }}">site.com/u/{{ current_user.username }}</a></p>
+
+  <section class="projects-section">
+    <h3>My Projects</h3>
+    <a href="{{ url_for('add_project') }}">+ Add Project</a>
+
+    {% if projects %}
+      {% for project in projects %}
+        <div class="project-card">
+          <h4>{{ project.title }}</h4>
+          <p>{{ project.description }}</p>
+          <p>Tech: {{ project.tech_used }}</p>
+          {% if project.link %}
+            <a href="{{ project.link }}" target="_blank">View Project</a>
+          {% endif %}
+          <a href="{{ url_for('delete_project', project_id=project.id) }}">Delete</a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No projects yet. Add your first project!</p>
+    {% endif %}
+  </section>
+
+  <section class="skills-section">
+    <h3>My Skills</h3>
+    <a href="{{ url_for('add_skill') }}">+ Add Skill</a>
+
+    {% if skills %}
+      {% for skill in skills %}
+        <div class="skill-card">
+          <span>{{ skill.skill_name }}</span>
+          <span>{{ skill.level }}</span>
+          <a href="{{ url_for('delete_skill', skill_id=skill.id) }}">Delete</a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p>No skills yet. Add your skills!</p>
+    {% endif %}
+  </section>
+</div>
+{% endblock %}
